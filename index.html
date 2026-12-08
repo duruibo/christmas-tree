@@ -15,6 +15,7 @@
   @media (min-aspect-ratio: 1/1) { #still-scene {background-size:auto 100%;} }
   canvas:active { cursor:grabbing; }
   .script { z-index:2; position:fixed; left:7.1vw; top:17.7vh; font-family:"Snell Roundhand","Apple Chancery","URW Chancery L","Brush Script MT","Segoe Script",cursive; font-style:italic; font-size:clamp(22px,3.2vw,54px); white-space:nowrap; pointer-events:none; color:#f7e4f0; text-shadow:0 1px 2px #000, 0 0 5px #f5c9e9,0 0 17px #e79abc; letter-spacing:0.025em; }
+  .blessing { z-index:2; position:fixed; left:7.1vw; top:25.5vh; font-family:Georgia,"Microsoft YaHei",serif; font-size:clamp(13px,1.6vw,22px); color:#f0d4a0; letter-spacing:.12em; text-shadow:0 0 10px rgba(240,212,160,.6); pointer-events:none; white-space:nowrap; }
   .bar { z-index:3; position:fixed; right:clamp(12px,3vw,28px); top:max(15px,env(safe-area-inset-top)); display:flex; align-items:center; gap:8px; padding:7px; border:1px solid rgba(244,210,173,.21); border-radius:14px; background:rgba(16,10,19,.65); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); box-shadow:0 4px 24px rgba(0,0,0,.24); }
   button, select { background:transparent; color:#f5e8db; border:0; font:500 12px/1.2 system-ui,-apple-system,sans-serif; cursor:pointer; min-height:34px; border-radius:9px; padding:0 9px; }
   button:hover, select:hover { background:rgba(244,211,182,.13); }
@@ -30,6 +31,7 @@
   .sparkle {z-index:2; position:fixed; right:17px; bottom:max(18px,env(safe-area-inset-bottom)); font:11px/1.2 Georgia,serif; color:rgba(248,219,166,.42); pointer-events:none;}
   @media (max-width:680px) {
     .script { top:11.5vh; left:6%; font-size:clamp(19px,5.5vw,30px); }
+    .blessing { top:17vh; left:6%; font-size:clamp(12px,3.4vw,17px); }
     .bar { left:50%; top:max(10px,env(safe-area-inset-top)); right:auto; transform:translateX(-50%); gap:2px; padding:4px; white-space:nowrap; }
     button,select { font-size:12px; min-height:38px; padding:0 7px; }
     .hint { font-size:10px; bottom:max(30px,env(safe-area-inset-bottom)); }
@@ -54,12 +56,14 @@
       left:0; right:0; width:100%; text-align:center;
       font-size:clamp(25px,7.2vw,34px); line-height:1.1;
       text-shadow:0 0 12px rgba(248,190,224,.60); }
+    .blessing { top:calc(env(safe-area-inset-top, 0px) + 96px); left:0; right:0; text-align:center; }
     .hint { bottom:calc(env(safe-area-inset-bottom, 0px) + 84px);
       left:0; right:0; transform:none; font-size:10px; }
     .sparkle { display:none; }
   }
   @media (max-height:500px) and (orientation:landscape) {
     .script { top:calc(env(safe-area-inset-top, 0px) + 32px); left:4vw; font-size:clamp(20px,3vw,31px); }
+    .blessing { top:calc(env(safe-area-inset-top, 0px) + 66px); left:4vw; }
     .bar { top:calc(env(safe-area-inset-top, 0px) + 8px); right:calc(env(safe-area-inset-right, 0px) + 12px);
       left:auto; bottom:auto; transform:none; }
     .bar #full { display:none; }
@@ -72,6 +76,7 @@
 <div id="still-scene" aria-hidden="true"></div>
 <canvas id="scene" aria-label="粉金星河粒子圣诞树。拖拽旋转，滚轮或双指缩放。" tabindex="0"></canvas>
 <div class="script" aria-hidden="true">Merry Christmas</div>
+<div class="blessing" aria-hidden="true">To 甜姐 · 天天开心</div>
 <div class="bar" role="toolbar" aria-label="圣诞树控制">
   <button id="toggle" aria-label="暂停自动旋转" title="暂停或继续自动旋转">❚❚</button>
   <label for="quality" style="font-size:11px;color:#e7cba9;padding-left:5px">画质</label>
